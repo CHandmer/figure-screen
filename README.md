@@ -1,8 +1,9 @@
 # figure-screen
 
 Screen a research field for figures reused across papers, from the journals' original figure files, on one GPU workstation.
-This is the code behind the method described at https://science.caseyhandmer.com/ (section 5.4 of the audit playbook, and
-the step-by-step write-up at /image_reuse_howto.md). It finds candidate pairs and measures them. It does not decide whether a reuse is
+This is the code behind the method in [METHODS.md](METHODS.md) (also at https://science.caseyhandmer.com/image_reuse_howto.md),
+which covers the steps, the recall test and its limits, costs, and the results of the non-image checks on one run. The general
+method sits in section 5 of the audit playbook, https://science.caseyhandmer.com/playbook/. It finds candidate pairs and measures them. It does not decide whether a reuse is
 legitimate: that needs both papers' captions and Methods, read by a person.
 
 ## Pipeline
