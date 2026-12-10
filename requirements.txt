@@ -1,0 +1,11 @@
+# tested with Python 3.12 and these versions; install torch for your CUDA version first (https://pytorch.org)
+torch>=2.5
+kornia>=0.7
+opencv-python-headless>=4.10
+numpy>=1.26
+pymupdf>=1.24
+pillow>=10
+lxml>=5
+scipy>=1.12
+# optional, only with $SA_DSN (local OpenAlex snapshot / Retraction Watch tables)
+psycopg>=3.1
