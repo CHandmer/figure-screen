@@ -19,6 +19,16 @@ legitimate: that needs both papers' captions and Methods, read by a person.
 | 6 | `ad_ev.py out.png "header" match <person> <PMCID_A> <PMCID_B>` | evidence image A \| B \| registered overlay (A green, B magenta, white = same) with high-pass NCC at σ = 2 and 4 px and a shifted-alignment control; ECC fallback for smooth blot lanes |
 | — | `ad_screen.py ids \| fetch \| run \| reuse \| summary` | the non-image checks over the same papers' JATS XML: statcheck-style p recomputation, GRIM on MMSE/MoCA means, Carlisle baseline test, SEM CR/AVE, tortured phrases, chatbot and template residue, hidden reviewer prompts, data-availability class, 8-word shingle text recycling |
 
+## Seeded random numbers
+
+`seeded_rng.py` looks for table values that are a rescaled, rounded stream from a common pseudo-random generator with a
+guessable seed (numpy legacy and PCG64, which covers MATLAB `rand`; Python `random`; PyTorch CPU `rand`/`randn`; seeds
+0–20,000 plus common large seeds). `python seeded_rng.py build` writes the rainbow table to `$SA_DATA/rng/table.npz`
+(about 10 minutes on one core); `test` plants rescaled sequences and runs a null set; `scan <jats_xml_dir> <out.json>`
+tests every table column and row. The method is described in section 5.2 of the playbook. The idea comes from an
+anonymous PubPeer comment of October 2026, scaled up by [Blacklight](https://blacklight.science/posts/papers-report-rng-data/);
+Dan Elton's independent open-source detector is at https://github.com/The-Metascience-Observatory/metascience-observatory-rng-detector.
+
 `img_forensics.py` and `plot_forensics.py` are the per-PDF detectors (copy-move inside one paper, and repeated curve ink in
 line plots); `img_index.py` reuses their feature extraction.
 
