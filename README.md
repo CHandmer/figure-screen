@@ -29,6 +29,17 @@ tests every table column and row. The method is described in section 5.2 of the 
 anonymous PubPeer comment of October 2026, scaled up by [Blacklight](https://blacklight.science/posts/papers-report-rng-data/);
 Dan Elton's independent open-source detector is at https://github.com/The-Metascience-Observatory/metascience-observatory-rng-detector.
 
+## Duplicated values in source data
+
+`dup_values.py` looks for copied numbers in source-data spreadsheets and CSVs: runs of four or more consecutive values that
+reappear elsewhere in the workbook, either exactly or shifted by a constant (a copy with 0.2 added). Every column and row of
+numeric cells is a sequence. Values are compared at printed precision; stored spreadsheet floats are rounded to 12 significant
+digits so formula noise does not hide an offset copy. Dose and time-point series, near-constant runs and values with fewer than
+3 significant digits are skipped. The chance baseline comes from shuffling each column 200 times and recounting.
+`python -I dup_values.py file.xlsx [file.csv ...] [-k 4] [--shuf 200] [--json out.json]`. The pattern follows the December
+2026 case of a Nature paper on DNA repair, where PubPeer commenters and Nick Brown found hundreds of duplicated values,
+some with a constant offset ([Retraction Watch](https://retractionwatch.com/2026/12/11/hundreds-of-duplicated-values-found-in-nature-paper-on-dna-repair/)).
+
 `img_forensics.py` and `plot_forensics.py` are the per-PDF detectors (copy-move inside one paper, and repeated curve ink in
 line plots); `img_index.py` reuses their feature extraction.
 
