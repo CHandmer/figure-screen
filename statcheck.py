@@ -10,7 +10,8 @@ from lxml import etree
 
 DASH = str.maketrans({'−': '-', '–': '-', ' ': ' ', ' ': ' ', ' ': ' ', '﹤': '<', '＜': '<', '﹥': '>', '＝': '='})
 NUM = r'(-?\s?\d*\.?\d+)'
-P = r'[,;]\s*(?:<i>)?p(?:</i>)?\s*([<>=≤≥])\s*(\d(?:\.\d+)?\s*[x×]\s*10\s*-\s*\d+|\d(?:\.\d+)?[eE]-\d+|0?\.\d+(?![\d.])|1(?:\.0+)?(?![\d.]))'
+# A period can end the sentence. Reject a decimal prefix only if another digit or .digit follows.
+P = r'[,;]\s*(?:<i>)?p(?:</i>)?\s*([<>=≤≥])\s*(\d(?:\.\d+)?\s*[x×]\s*10\s*-\s*\d+|\d(?:\.\d+)?[eE]-\d+|(?:0?\.\d+|1(?:\.0+)?)(?!\d|\.\d))'
 PATS = [
     ('t', re.compile(rf'\bt\s*\(\s*(\d+(?:\.\d+)?)\s*\)\s*=\s*{NUM}\s*{P}', re.I)),
     ('F', re.compile(rf'\bF\s*\(\s*(\d+(?:\.\d+)?)\s*,\s*(\d+(?:\.\d+)?)\s*\)\s*=\s*{NUM}\s*{P}')),
